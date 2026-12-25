@@ -32,9 +32,15 @@ ENTRY = (
 
 
 def main():
+    # The gate requires UTF-8 text of 1 to 1000 characters, not only
+    # whitespace; refuse to write anything that would fail it.
+    text = ENTRY.encode("utf-8").decode("utf-8")
+    if not 1 <= len(text) <= 1000 or not text.strip():
+        raise SystemExit("entry text fails the 1-1000 character gate")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+        f.write(text)
+    print(f"wrote /output/entry.txt ({len(text)} characters)")
 
 
 if __name__ == "__main__":
